@@ -913,7 +913,7 @@ final = final + '\n' + _cs114
 _fi116=open(sys.argv[2].replace('world_final.webp','fighters-116.html'),encoding='utf-8').read()  # 116차: 메인 지도에 '9. 파이터즈 2026' 경기장 건물 → 게임 소개·받기 창
 import base64 as _b116
 _fi116=_fi116.replace('__SIGN__','data:image/webp;base64,'+_b116.b64encode(open(sys.argv[2].replace('world_final.webp','fighters_sign_116.webp'),'rb').read()).decode()).replace('__LOGO__','data:image/webp;base64,'+_b116.b64encode(open(sys.argv[2].replace('world_final.webp','fighters_logo_116.webp'),'rb').read()).decode())
-_fi_url='https://drive.google.com/file/d/1T14cUvXahPmucf3IrHwHUskoUJDMQGT9/view?usp=drive_link'  # 117차: 게임 받기 주소(비밀번호로 섞어 넣음)
+_fi_url='https://drive.google.com/drive/folders/1idbfSyIC53Xc93_Syw6kPBgEvZQEUDJs?usp=drive_link'  # 147차: v0.52.1 폴더(zip 5개 + 게임파일_합치기.cmd) — 117차부터 비밀번호로 섞어 넣음
 _fi_pw='4288'  # 117차: 게임 받으러 가기 비밀번호
 def _fi_mix(url,pw):
     h=0x811c9dc5

@@ -20,7 +20,7 @@ for(const [role,vw] of [['visitor',{width:1200,height:900}],['member',{width:390
   ok(await vis()==='pw'&&!(await href()),role+' 틀린 비밀번호는 막힘: '+await p.textContent('#wk116Fighters .f-err'));
   await p.screenshot({path:pre+'_'+role+'_pw.png'});
   await p.fill('#wk116Fighters .f-pw','4288');await p.click('#wk116Fighters form .f-go');await p.waitForTimeout(150);
-  const h=await href();const h2=await p.evaluate(()=>document.querySelector('#wk116Fighters .f-op').getAttribute('href'));ok(/11QULVDk4mCKFnTGIfdR6uJnLtxp4Sq5y/.test(h2||''),role+' 오프닝 주소 '+h2);ok(await vis()==='ok'&&/^https:\/\/drive\.google\.com\/file\/d\/1T14cUvXahPmucf3IrHwHUskoUJDMQGT9\//.test(h),role+' 4288 → 받기 주소 '+h);
+  const h=await href();const h2=await p.evaluate(()=>document.querySelector('#wk116Fighters .f-op').getAttribute('href'));ok(/11QULVDk4mCKFnTGIfdR6uJnLtxp4Sq5y/.test(h2||''),role+' 오프닝 주소 '+h2);ok(await vis()==='ok'&&/^https:\/\/drive\.google\.com\/drive\/folders\/1idbfSyIC53Xc93_Syw6kPBgEvZQEUDJs/.test(h),role+' 4288 → 받기 주소 '+h);
   await p.screenshot({path:pre+'_'+role+'_ok.png'});
   await p.keyboard.press('Escape');await p.evaluate(()=>window.wk116Fighters.open());await p.waitForTimeout(100);
   ok(await vis()==='pw'&&!(await href())&&!(await p.evaluate(()=>document.querySelector('#wk116Fighters .f-op').getAttribute('href'))),role+' 다시 열면 비밀번호 다시 물음');}
