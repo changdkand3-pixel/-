@@ -887,6 +887,72 @@ _eb72=_re144.sub(r'const scene=\[[0-9,]+\]\[i\]\?\?\d+;','const scene=[0,0,1,1,2
 assert 'WonkiGrade72' in _eb72 and 'const scene=[0,0,1,1,2,3,3]' in _eb72
 t=t[:_a]+_eb72+'\n'+t[_a:]
 
+# ---------- 56. 148차: 중2-1 (수학 원본 100문항 + 드라이브 중2-1 폴더 목차·캐릭터 그림, 영어 m2-1 대결판) — 54단계와 같은 방식, 영어 단원→그림 줄 [0,0,1,1,2,2,2]
+_g81dir=sys.argv[2].replace('world_final.webp','g81/')
+_math81=open(_g81dir+'math81.json',encoding='utf-8').read()
+_g81html=open(_g81dir+'g81.html',encoding='utf-8').read()
+rep("""'중1-2'].includes(S.activeGrade)""","""'중1-2','중2-1'].includes(S.activeGrade)""")
+rep("""if(S.g72){SS['중1-2']=S.g72;delete S.g72}""","""if(S.g72){SS['중1-2']=S.g72;delete S.g72}if(S.g81){SS['중2-1']=S.g81;delete S.g81}""")
+rep("""delete o.g72;o.activeGrade=GR;""","""delete o.g72;delete o.g81;o.activeGrade=GR;""")
+rep("""if(SS['중1-2'])o.g72=SS['중1-2'];""","""if(SS['중1-2'])o.g72=SS['중1-2'];if(SS['중2-1'])o.g81=SS['중2-1'];""")
+rep("""g72=data.g72,""","""g72=data.g72,g81=data.g81,""")
+rep("""delete d2.g72;""","""delete d2.g72;delete d2.g81;""")
+rep("""else delete SS['중1-2'];applyPack(target);""","""else delete SS['중1-2'];if(g81)SS['중2-1']=Object.assign(newState(),g81);else delete SS['중2-1'];applyPack(target);""")
+rep("""||GR==='중1-2')""","""||GR==='중1-2'||GR==='중2-1')""",11)
+_a=t.index("if(GR==='중1-2'&&window.WonkiGrade72){body.innerHTML=head(")
+_board81=t[_a:t.index("\n if(GR===",_a+10)].replace('WonkiGrade72','WonkiGrade81').replace('중1-2','중2-1')
+assert 'WonkiGrade81' in _board81
+t=t[:_a]+_board81+'\n '+t[_a:]
+rep("""PACKS['중1-2']=""","""PACKS['중2-1']="""+_math81+""";
+PACKS['중1-2']=""")
+rep("""return ['중1-2',""","""return ['중2-1','중1-2',""")
+rep("""||st.includes('중1-2'))){alert('현재 연결된 문제 자료는 초1-1, 초1-2, 초2-1, 초2-2, 초3-1, 초3-2, 초4-1, 초4-2, 초5-1, 초5-2, 초6-1, 초6-2, 중1-1, 중1-2입니다.""","""||st.includes('중1-2')||st.includes('중2-1'))){alert('현재 연결된 문제 자료는 초1-1, 초1-2, 초2-1, 초2-2, 초3-1, 초3-2, 초4-1, 초4-2, 초5-1, 초5-2, 초6-1, 초6-2, 중1-1, 중1-2, 중2-1입니다.""")
+rep("""'중1-2'].includes(grade.dataset.grade))return;""","""'중1-2','중2-1'].includes(grade.dataset.grade))return;""")
+_m81=_j.loads(_math81)
+_eng81="Object.assign(CHARACTERS,"+_j.dumps({k:{'name':v[0],'power':v[1]} for k,v in _m81['CH'].items()},ensure_ascii=False)+");const GRADE81_CAST="+_j.dumps(_m81['CAST'],ensure_ascii=False)+";const GRADE81_STARTERS="+_j.dumps(_m81['PICK'])+";const GRADE81_ENEMIES={};{const s81=SEMESTERS.find(s=>s.key==='m2-1');if(s81)s81.units.forEach((id,i)=>{const ids=Array.from(new Set(GRADE81_CAST[String(([0,0,1,1,2,2,2][i]??0)+1)]||[]));GRADE81_ENEMIES[id]=ids;const u=UNITS.find(x=>x.id===id);if(u)u.enemies=ids;});}\n"
+rep("""const GRADE21_ENEMIES={};const grade21=SEMESTERS.find(s=>s.key==='e2-1');""",_eng81+"""const GRADE21_ENEMIES={};const grade21=SEMESTERS.find(s=>s.key==='e2-1');""")
+rep("""function enemies(u){return(GRADE72_ENEMIES[u]||""","""function enemies(u){return(GRADE81_ENEMIES[u]||GRADE72_ENEMIES[u]||""")
+rep("""state.semester==='m1-2'?[...GRADE72_STARTERS,...state.friends]:""","""state.semester==='m2-1'?[...GRADE81_STARTERS,...state.friends]:state.semester==='m1-2'?[...GRADE72_STARTERS,...state.friends]:""")
+rep("""||(out.semester==='m1-2'&&GRADE72_STARTERS.includes(saved.player))""","""||(out.semester==='m1-2'&&GRADE72_STARTERS.includes(saved.player))||(out.semester==='m2-1'&&GRADE81_STARTERS.includes(saved.player))""")
+_a=t.index("  if(s.semester==='m1-2'&&window.WonkiGrade72){")
+_eb81=t[_a:t.index("\n  if(s.semester===",_a+10)].replace('WonkiGrade72','WonkiGrade81').replace("'m1-2'","'m2-1'").replace('중1-2','중2-1')
+_eb81=_re144.sub(r'const scene=\[[0-9,]+\]\[i\]\?\?\d+;','const scene=[0,0,1,1,2,2,2][i]??0;',_eb81)
+assert 'WonkiGrade81' in _eb81 and 'const scene=[0,0,1,1,2,2,2]' in _eb81
+t=t[:_a]+_eb81+'\n'+t[_a:]
+
+# ---------- 57. 148차: 중2-2 (수학 원본 100문항 + 드라이브 중2-2 폴더 목차·캐릭터 그림, 영어 m2-2 대결판) — 54단계와 같은 방식, 영어 단원→그림 줄 [0,0,1,1,2,2,2]
+_g82dir=sys.argv[2].replace('world_final.webp','g82/')
+_math82=open(_g82dir+'math82.json',encoding='utf-8').read()
+_g82html=open(_g82dir+'g82.html',encoding='utf-8').read()
+rep("""'중2-1'].includes(S.activeGrade)""","""'중2-1','중2-2'].includes(S.activeGrade)""")
+rep("""if(S.g81){SS['중2-1']=S.g81;delete S.g81}""","""if(S.g81){SS['중2-1']=S.g81;delete S.g81}if(S.g82){SS['중2-2']=S.g82;delete S.g82}""")
+rep("""delete o.g81;o.activeGrade=GR;""","""delete o.g81;delete o.g82;o.activeGrade=GR;""")
+rep("""if(SS['중2-1'])o.g81=SS['중2-1'];""","""if(SS['중2-1'])o.g81=SS['중2-1'];if(SS['중2-2'])o.g82=SS['중2-2'];""")
+rep("""g81=data.g81,""","""g81=data.g81,g82=data.g82,""")
+rep("""delete d2.g81;""","""delete d2.g81;delete d2.g82;""")
+rep("""else delete SS['중2-1'];applyPack(target);""","""else delete SS['중2-1'];if(g82)SS['중2-2']=Object.assign(newState(),g82);else delete SS['중2-2'];applyPack(target);""")
+rep("""||GR==='중2-1')""","""||GR==='중2-1'||GR==='중2-2')""",11)
+_a=t.index("if(GR==='중2-1'&&window.WonkiGrade81){body.innerHTML=head(")
+_board82=t[_a:t.index("\n if(GR===",_a+10)].replace('WonkiGrade81','WonkiGrade82').replace('중2-1','중2-2')
+assert 'WonkiGrade82' in _board82
+t=t[:_a]+_board82+'\n '+t[_a:]
+rep("""PACKS['중2-1']=""","""PACKS['중2-2']="""+_math82+""";
+PACKS['중2-1']=""")
+rep("""return ['중2-1',""","""return ['중2-2','중2-1',""")
+rep("""||st.includes('중2-1'))){alert('현재 연결된 문제 자료는 초1-1, 초1-2, 초2-1, 초2-2, 초3-1, 초3-2, 초4-1, 초4-2, 초5-1, 초5-2, 초6-1, 초6-2, 중1-1, 중1-2, 중2-1입니다.""","""||st.includes('중2-1')||st.includes('중2-2'))){alert('현재 연결된 문제 자료는 초1-1, 초1-2, 초2-1, 초2-2, 초3-1, 초3-2, 초4-1, 초4-2, 초5-1, 초5-2, 초6-1, 초6-2, 중1-1, 중1-2, 중2-1, 중2-2입니다.""")
+rep("""'중2-1'].includes(grade.dataset.grade))return;""","""'중2-1','중2-2'].includes(grade.dataset.grade))return;""")
+_m82=_j.loads(_math82)
+_eng82="Object.assign(CHARACTERS,"+_j.dumps({k:{'name':v[0],'power':v[1]} for k,v in _m82['CH'].items()},ensure_ascii=False)+");const GRADE82_CAST="+_j.dumps(_m82['CAST'],ensure_ascii=False)+";const GRADE82_STARTERS="+_j.dumps(_m82['PICK'])+";const GRADE82_ENEMIES={};{const s82=SEMESTERS.find(s=>s.key==='m2-2');if(s82)s82.units.forEach((id,i)=>{const ids=Array.from(new Set(GRADE82_CAST[String(([0,0,1,1,2,2,2][i]??0)+1)]||[]));GRADE82_ENEMIES[id]=ids;const u=UNITS.find(x=>x.id===id);if(u)u.enemies=ids;});}\n"
+rep("""const GRADE21_ENEMIES={};const grade21=SEMESTERS.find(s=>s.key==='e2-1');""",_eng82+"""const GRADE21_ENEMIES={};const grade21=SEMESTERS.find(s=>s.key==='e2-1');""")
+rep("""function enemies(u){return(GRADE81_ENEMIES[u]||""","""function enemies(u){return(GRADE82_ENEMIES[u]||GRADE81_ENEMIES[u]||""")
+rep("""state.semester==='m2-1'?[...GRADE81_STARTERS,...state.friends]:""","""state.semester==='m2-2'?[...GRADE82_STARTERS,...state.friends]:state.semester==='m2-1'?[...GRADE81_STARTERS,...state.friends]:""")
+rep("""||(out.semester==='m2-1'&&GRADE81_STARTERS.includes(saved.player))""","""||(out.semester==='m2-1'&&GRADE81_STARTERS.includes(saved.player))||(out.semester==='m2-2'&&GRADE82_STARTERS.includes(saved.player))""")
+_a=t.index("  if(s.semester==='m2-1'&&window.WonkiGrade81){")
+_eb82=t[_a:t.index("\n  if(s.semester===",_a+10)].replace('WonkiGrade81','WonkiGrade82').replace("'m2-1'","'m2-2'").replace('중2-1','중2-2')
+_eb82=_re144.sub(r'const scene=\[[0-9,]+\]\[i\]\?\?\d+;','const scene=[0,0,1,1,2,2,2][i]??0;',_eb82)
+assert 'WonkiGrade82' in _eb82 and 'const scene=[0,0,1,1,2,2,2]' in _eb82
+t=t[:_a]+_eb82+'\n'+t[_a:]
+
 # ---------- 55. 146차: 영어 그림 대결판에서도 내 전사와 같은 캐릭터 칸 보이기(144차 거울 대결을 화면까지), 수학 답 비교에서 음수 부호 지키기(중학교 −18 ≠ 18)
 t,_n146=_re144.subn(r"\.filter\(id=>(?:true|id!=='goku\w*'(?:&&id!=='\w+')*)&&id!==s\.player\)","",t)
 assert _n146>=10,_n146
@@ -896,7 +962,7 @@ rep("""const norm=v=>String(v||'').replace(/[０-９]/g,c=>String.fromCharCode(c
 # ---------- 6. final overrides (map, yellow borders, guestbook next to visitor count)
 final = open(sys.argv[4], encoding='utf-8').read()
 _mp63=open(sys.argv[2].replace('world_final.webp','member-progress.html'),encoding='utf-8').read()
-final = _g72html + '\n' + _g71html + '\n' + _g62html + '\n' + _g61html + '\n' + _g52html + '\n' + _g51html + '\n' + _g42html + '\n' + _g41html + '\n' + _g32html + '\n' + _g31html + '\n' + final
+final = _g82html + '\n' + _g81html + '\n' + _g72html + '\n' + _g71html + '\n' + _g62html + '\n' + _g61html + '\n' + _g52html + '\n' + _g51html + '\n' + _g42html + '\n' + _g41html + '\n' + _g32html + '\n' + _g31html + '\n' + final
 final = final + '\n' + _mp63
 _pv64=open(sys.argv[2].replace('world_final.webp','park-viewer.html'),encoding='utf-8').read()
 final = final + '\n' + _pv64
