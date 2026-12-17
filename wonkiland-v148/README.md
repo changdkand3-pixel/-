@@ -1,0 +1,245 @@
+# 원기랜드 148차 — 중2-1·중2-2 수학·영어
+
+## 올리는 방법 (순서대로)
+
+1. **먼저 새 그림 221개를 `작업장` 폴더에 올리기**
+   - [작업장_새그림_221개.zip](https://github.com/changdkand3-pixel/-/raw/claude/adoring-darwin-mewhr1/wonkiland-v148/%EC%9E%91%EC%97%85%EC%9E%A5_%EC%83%88%EA%B7%B8%EB%A6%BC_221%EA%B0%9C.zip)을 받아 압축을 풀고, 그림 221개를 Neocities `작업장` 폴더에 한꺼번에 끌어다 올리세요. (중2-1·중2-2 문제 그림 200장, 목차 그림, 캐릭터 얼굴)
+2. **[웰컴투 원기랜드.html](https://github.com/changdkand3-pixel/-/raw/claude/adoring-darwin-mewhr1/wonkiland-v148/%EC%9B%B0%EC%BB%B4%ED%88%AC%20%EC%9B%90%EA%B8%B0%EB%9E%9C%EB%93%9C.html)** → `드래곤볼 수학게임` 폴더에 지우지 말고 같은 이름으로 덮어 올리기.
+
+전체: [wonkiland_v148_neocities.zip](https://github.com/changdkand3-pixel/-/raw/claude/adoring-darwin-mewhr1/wonkiland-v148/wonkiland_v148_neocities.zip). **서버 코드:** 바꿀 것 없음
+
+## 바뀐 점 (147차 → 148차)
+
+1. **중2-1 수학 (드래곤볼Z 수학)** — 드라이브 `중2-1.pdf` 100문항 + `이미지파일/중2-1` 폴더 그림.
+   - 단원: Ⅰ 유리수의 표현과 식의 계산(1~28번) · Ⅱ 부등식과 연립방정식(29~65번) · Ⅲ 일차함수(66~100번)
+   - 캐릭터: 베지터 24000, 큐이 18000, 도도리아 20000, 자봉 21000, 변신 자봉 28000.
+2. **중2-2 수학** — 드라이브 `중2-2.pdf` 100문항 + `이미지파일/중2-2` 폴더 그림.
+   - 단원: Ⅰ 삼각형과 사각형의 성질(1~36번) · Ⅱ 도형의 닮음과 피타고라스 정리(37~79번) · Ⅲ 확률(80~100번)
+   - 캐릭터 23칸(베지터·크리링·손오반·손오공·피콜로, 기뉴 특전대, 네일, 프리저 단계별). 2·3단원은 그림처럼 위아래 두 줄 칸.
+   - 그림에 전투력이 여러 개 적힌 칸은 가장 큰 값으로 넣었습니다(손오반 16000/25000 → 25000, 3단원 손오반 → 마섬광 160만, 3단원 손오공 → 초사이어인 1억5천만, 기뉴 → 12만).
+3. **영어 중2-1·중2-2**도 목차 그림 대결판(같은 캐릭터끼리 거울 대결 가능).
+4. 148차 업데이트 안내 카드.
+
+## 이번에 새로 생긴 그림 (221개, 작업장에 올릴 것)
+
+- `002f5b269ed6ea.webp`
+- `00386bd96bf2a2.webp`
+- `00b1c37e81267b.webp`
+- `04029ec07ec30b.webp`
+- `0674afd710c47b.webp`
+- `06cae26c2d3190.webp`
+- `0823121eca9bf9.webp`
+- `0925ff32863b26.webp`
+- `09ee34a79fc026.webp`
+- `0bc47831f3046b.webp`
+- `0d92ba28c717a5.webp`
+- `0e84f4ed0c08ec.webp`
+- `1015516e2392a9.webp`
+- `10693bc91ae4d2.webp`
+- `11cd484c4d5c82.webp`
+- `130d40629bdba8.webp`
+- `1348d14109508f.webp`
+- `1391e40ec2187e.webp`
+- `13ca3bdaffdb6b.webp`
+- `1435712b2c247c.webp`
+- `16648d61bcd2b6.webp`
+- `173fa5211f9ce7.webp`
+- `1b1e547d32512b.webp`
+- `1b23913f7fb74b.webp`
+- `1d2a93eea40997.webp`
+- `1d55bf95096da3.webp`
+- `1dd1eb4399c3bf.webp`
+- `1ddc0218ecb0c1.webp`
+- `1e75bb061fee79.webp`
+- `209a54b0505720.webp`
+- `2251ee357997fe.webp`
+- `22853f37804498.webp`
+- `22e4b8ba1c1354.webp`
+- `2331ecd9c9e1f2.webp`
+- `260502c918e43c.webp`
+- `26ca623d810ebf.webp`
+- `27d29a5fa55bf0.webp`
+- `28402195a158da.webp`
+- `28d5c2ae2ebfb8.webp`
+- `2ae0fb32396bcb.webp`
+- `2bf67bd9a277e7.webp`
+- `2db92c4740b1ef.webp`
+- `2dbb373db406f5.webp`
+- `2ea22dcd9e133c.webp`
+- `2ed540fd236e70.webp`
+- `2f844105907e8e.webp`
+- `3019733ea631f5.webp`
+- `30302818fb0262.webp`
+- `3083f6edc6b75b.webp`
+- `30967b8d7b1159.webp`
+- `31c1ce6b4cc719.webp`
+- `31f9516890956c.webp`
+- `32ec8d54480488.webp`
+- `3433179d6f362b.webp`
+- `3505ac3d1b8656.webp`
+- `392e6c3415356b.webp`
+- `396130f44c43d0.webp`
+- `3cce08cd207f01.webp`
+- `3dd084e402a599.webp`
+- `3e4258ac0d9948.webp`
+- `3ef3aa4636f1ac.webp`
+- `411645d344cf83.webp`
+- `4262aa83fce5c5.webp`
+- `42878a53ae2696.webp`
+- `46ac1dbb94fed3.webp`
+- `4880a4498d4894.webp`
+- `4982c45414a06a.webp`
+- `4d57a23c6ef26b.webp`
+- `4eb9d6115d76a6.webp`
+- `4ec63113b29370.webp`
+- `4fd1d1b43f26c9.webp`
+- `4fd24a2fab066a.webp`
+- `50383d76f599e9.webp`
+- `515ede251e1df5.webp`
+- `51e49840180380.webp`
+- `5217e750e4bd99.webp`
+- `526b3bbefa8858.webp`
+- `54101df4515931.webp`
+- `568d0e244af2d9.webp`
+- `573005460378d0.webp`
+- `58271353872324.webp`
+- `58742fb3125091.webp`
+- `5b50e1b2f7e3f5.webp`
+- `5e1c2c4df302a2.webp`
+- `5f45ecfa084417.webp`
+- `6279fd01e75b59.webp`
+- `62cab13c663cb7.webp`
+- `639d654717828a.webp`
+- `646c2586e934a1.webp`
+- `6529c2c7189ff5.webp`
+- `6552a283f57b70.webp`
+- `65cd63838b0031.webp`
+- `6831f2b47bf1b8.webp`
+- `6884fb426edcdf.webp`
+- `6a332ed98a4dd0.webp`
+- `6a7c9c12fbfba3.webp`
+- `6b79f6f34e6294.webp`
+- `6c394ccd747f11.webp`
+- `6cbbd9520f18ce.webp`
+- `6dcbd320abbca8.webp`
+- `6e318bd2a75c6d.webp`
+- `6fcc84dd7b5392.webp`
+- `7037e3550e0a6c.webp`
+- `709d0829a9bab8.webp`
+- `70b768560363a2.webp`
+- `719b7d8804556b.webp`
+- `71c9dae77d07b8.webp`
+- `743d239b954bb7.webp`
+- `764d1d4de4005b.webp`
+- `76ab6a840dbc54.webp`
+- `76e35cb2ed82b3.webp`
+- `7a073a75b999e7.webp`
+- `7a53eec4c6dfa8.webp`
+- `7b60926d86ea4e.webp`
+- `7bba4d5cdbfcc0.webp`
+- `7debf35ccd1138.webp`
+- `80c50cac49bfa7.webp`
+- `82a330434da938.webp`
+- `84933764a34876.webp`
+- `85413581612453.webp`
+- `85e7bc3f186148.webp`
+- `864c8d02fe463f.webp`
+- `8aedc4fe7eb250.webp`
+- `8c7280ba73f906.webp`
+- `8cbb4eed90086f.webp`
+- `8d65b3a273a552.webp`
+- `8dbebee9bcd238.webp`
+- `8dd3fd5e5bae37.webp`
+- `8e0a3c00dd209a.webp`
+- `8fb40e13150fdd.webp`
+- `90b3fe9b8af093.webp`
+- `90e868802dc420.webp`
+- `913838122d2bc0.webp`
+- `91dcab4a19012a.webp`
+- `921422a4b1d7d0.webp`
+- `9296f42ada0148.webp`
+- `92fc30e775fbac.webp`
+- `933fb86ebaafdd.webp`
+- `96072bbdca8118.webp`
+- `9677f889ebf6b9.webp`
+- `96a9acf398a61e.webp`
+- `97a72612f3ceb5.webp`
+- `9a7e36a5979d61.webp`
+- `9a91484b0a7434.webp`
+- `9abfbdf4bfd22f.webp`
+- `9bf59f18511d9f.webp`
+- `9cfb4eed207b91.webp`
+- `9d737346401642.webp`
+- `9e5133c32e322e.webp`
+- `a1745eb218d6fe.webp`
+- `a1c1962e2a73f9.webp`
+- `a2b43907816463.webp`
+- `a42602040615c1.webp`
+- `a518d651d973b1.webp`
+- `a5a2d58614e91e.webp`
+- `a63a36233f02b4.webp`
+- `a8d86d61b16e0a.webp`
+- `abce516ef7cb5c.webp`
+- `af13acc4f9eec6.webp`
+- `af88df06b5ff99.webp`
+- `b12e8af7dd23c2.webp`
+- `b2ff3896a8ec28.webp`
+- `b2ff99dbadc7f8.webp`
+- `b3c7eb429e4d9d.webp`
+- `b7a0f78a26f2dc.webp`
+- `b8dbea748eb559.webp`
+- `ba16a4401f85a8.webp`
+- `ba9e5ea618c491.webp`
+- `bdcbddfd32a7c5.webp`
+- `be19f58beeffc3.webp`
+- `bf14eb26b599ee.webp`
+- `bf6a87f3df1bb3.webp`
+- `bfc2822035272f.webp`
+- `c0360c892384da.webp`
+- `c1f6915f4935b2.webp`
+- `c245c9950ceb6f.webp`
+- `c48ca123c5dd95.webp`
+- `c55e4003a94a94.webp`
+- `c619d6e920fa56.webp`
+- `c8dda37c981e24.webp`
+- `c92dfe47f6acac.webp`
+- `c92fec629423b9.webp`
+- `cd5eddfd45352e.webp`
+- `ceb6b4aab83aec.webp`
+- `d18db06b1984db.webp`
+- `d222de9d9d77e4.webp`
+- `d8f4a06e7fb107.webp`
+- `d9cd65763578ee.webp`
+- `db46a7ad648d24.webp`
+- `dc1fe60668ba2f.webp`
+- `de45858ca33fda.webp`
+- `e00782f7aa6dca.webp`
+- `e1173558992cb4.webp`
+- `e2c6d3da9212fb.webp`
+- `e30aa650552e91.webp`
+- `e3d862cf3d8208.webp`
+- `e4cddf55684660.webp`
+- `e50226ec5a5efa.webp`
+- `e64245e62c4196.webp`
+- `e8c0a89527149a.webp`
+- `ee3bc6e9958b84.webp`
+- `f09486aff7d07a.webp`
+- `f0cf51116bf0f2.webp`
+- `f1ecd11b2dc805.webp`
+- `f244e3a2a2604f.webp`
+- `f282c44e7c0773.webp`
+- `f305887621fe04.webp`
+- `f53c1b5e415568.webp`
+- `f6b2c804cffb7c.webp`
+- `f70007fc18c7d9.webp`
+- `f7fa5601adf3f0.webp`
+- `f89f47e7285b45.webp`
+- `f958a6a5afc216.webp`
+- `f9b1351d7dc505.webp`
+- `fa2120f88f8762.webp`
+- `faba1670acad45.webp`
+- `fb9e45a7344524.webp`
+- `fbf47d21386743.webp`
+- `fdf3d608fc54d3.webp`
+- `ffaaf1367237da.webp`
+- `ffce8be08d5e93.webp`
