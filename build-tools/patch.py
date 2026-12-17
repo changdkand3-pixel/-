@@ -992,6 +992,9 @@ assert _n146>=10,_n146
 rep(""".boss[String(scene+1)].filter(id=>id!==s.player)""",""".boss[String(scene+1)]""")
 rep("""const norm=v=>String(v||'').replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[^0-9]/g,'');""","""const norm=v=>String(v||'').replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[−–—－]/g,'-').replace(/[^0-9-]/g,'').replace(/(?!^)-/g,'');""")
 
+# ---------- 59. 151차: 기존 사진 만화화 창(#toonModal·#toonViewer)에서는 버튼 효과음을 내지 않음
+rep("""[data-map-action="fit"],[data-park-editor36]')""","""[data-map-action="fit"],[data-park-editor36],#toonModal,#toonViewer')""")
+
 # ---------- 6. final overrides (map, yellow borders, guestbook next to visitor count)
 final = open(sys.argv[4], encoding='utf-8').read()
 _mp63=open(sys.argv[2].replace('world_final.webp','member-progress.html'),encoding='utf-8').read()
