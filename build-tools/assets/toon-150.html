@@ -1,0 +1,230 @@
+
+<!-- AI 1. 기존 사진 만화화: 변환된 애니메이션 그림 올리기·보기 -->
+<style id="wonki-toon-style">
+@font-face{font-family:"WonkiJua";src:url(data:font/woff2;base64,__JUA_WOFF2__) format("woff2");font-display:swap}
+#toonModal{z-index:40}#toonViewer{z-index:45}
+#toonModal,#toonViewer{font-family:"WonkiJua","Jua",system-ui,-apple-system,"Malgun Gothic",sans-serif}
+#toonModal button,#toonViewer button{font-family:inherit}
+#toonModal .modal-inner,#toonViewer .modal-inner{width:min(100%,1100px);background:transparent;box-shadow:none;overflow:auto}
+.toon-board{position:relative;background:linear-gradient(#fff8e6,#ffefc9);border:clamp(5px,1vw,10px) solid #f3a73b;border-radius:22px;box-shadow:inset 0 0 0 3px #fff6dc,0 12px 50px #0007;padding:clamp(50px,7.5vw,80px) clamp(8px,1.6vw,18px) clamp(8px,1.4vw,14px);color:#18324b;line-height:1.3}
+.toon-banner{position:absolute;left:50%;top:0;transform:translateX(-50%);max-width:78%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:linear-gradient(#ff6fa5,#e23d78);color:#fff;font-size:clamp(19px,3.6vw,38px);padding:.25em 1em .3em;border-radius:0 0 18px 18px;border:3px solid #ffd24a;border-top:0;-webkit-text-stroke:1.2px #8e1846;paint-order:stroke fill;text-shadow:0 3px 0 #8e1846;box-shadow:0 4px 0 #b3285c55}
+.toon-banner:before,.toon-banner:after{content:"★";color:#ffe14d;-webkit-text-stroke:1px #b07800;margin:0 .25em}
+#toonModal .close,#toonViewer .close{top:clamp(6px,1.2vw,14px);right:clamp(6px,1.2vw,14px);border:3px solid #fff}
+.toon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(100px,15vw,140px),1fr));gap:clamp(6px,1vw,10px)}
+.toon-tile{position:relative;display:block;aspect-ratio:1/1.05;border:3px solid #fff;border-radius:14px;padding:0;cursor:pointer;font:inherit;box-shadow:0 3px 0 #0002,0 0 0 1.5px #00000014;touch-action:manipulation;overflow:visible}
+.toon-tile:hover{transform:translateY(-2px)}
+.toon-tile .thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:11px;background:#fff}
+.toon-tile .lbl{position:absolute;left:5px;right:5px;bottom:6px;display:flex;align-items:center;gap:4px;background:#ffffffeb;color:#111;border-radius:8px;padding:3px 5px;font-size:clamp(13px,1.6vw,16px);line-height:1.1;text-align:left}
+.toon-tile .lbl span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toon-tile .num{flex:0 0 auto;display:grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:#ffd600;color:#3d2a00;box-shadow:0 1px 0 #a87d00}
+.toon-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(#ff9fc4,#f0609b);color:#fff;border-style:dashed}
+.toon-add .plus{font-size:clamp(40px,6vw,60px);line-height:1;-webkit-text-stroke:1px #a3255a;paint-order:stroke fill;text-shadow:0 3px 0 #a3255a}
+.toon-add .txt{font-size:clamp(14px,1.8vw,18px);-webkit-text-stroke:.6px #a3255a;paint-order:stroke fill;text-align:center;padding:0 4px}
+.toon-add.drag{box-shadow:0 0 0 4px #ffe60099;border-color:#ffe600}
+.toon-add input{display:none}
+.c1{background:linear-gradient(#7fd3ff,#3a9be8)}.c2{background:linear-gradient(#ffe27a,#f6b51e)}.c3{background:linear-gradient(#a9f09a,#4cc36a)}.c4{background:linear-gradient(#c9b2ff,#8d6ff0)}.c5{background:linear-gradient(#ffc69a,#f5853c)}.c6{background:linear-gradient(#9ff1e8,#2fc1b3)}
+.toon-status{text-align:center;font-size:clamp(14px,1.8vw,17px);color:#6b4a1a;min-height:1.3em;margin:8px 0 0}
+#toonModal .ai-controls,#toonViewer .ai-controls{margin-top:clamp(8px,1.4vw,14px);border-radius:14px}
+#toonModal .ai-controls button,#toonViewer .ai-controls button{font-weight:400;font-size:clamp(15px,1.8vw,18px)}
+.toon-big{position:relative;background:#fff;border:3px solid #fff;border-radius:14px;box-shadow:0 3px 0 #0002;overflow:hidden}
+.toon-big img{display:block;width:100%;max-height:70vh;object-fit:contain;background:#f4f0e8}
+.toon-nav{position:absolute;top:50%;transform:translateY(-50%);width:clamp(38px,5vw,52px);height:clamp(38px,5vw,52px);border:3px solid #fff;border-radius:50%;background:#ffd600;color:#3d2a00;font-size:clamp(20px,3vw,28px);cursor:pointer;box-shadow:0 2px 6px #0004}
+.toon-nav.prev{left:8px}.toon-nav.next{right:8px}
+@media(max-width:600px){.toon-grid{grid-template-columns:repeat(3,1fr)}.toon-banner{border-width:2px}#toonModal .ai-controls button,#toonViewer .ai-controls button{flex:1 1 28%;font-size:14px;padding:10px 5px}}
+</style>
+
+<div class="modal aimodal" id="toonModal" role="dialog" aria-modal="true" aria-label="1. 기존 사진 만화화">
+ <div class="modal-inner">
+  <div class="toon-board">
+   <div class="toon-banner">1. 기존 사진 만화화</div>
+   <button type="button" class="close" id="closeToonModal" aria-label="기존 사진 만화화 메뉴 닫기">×</button>
+   <div class="toon-grid" id="toonGallery"></div>
+   <p class="toon-status" id="toonStatus"></p>
+   <div class="ai-controls">
+    <button type="button" class="ai-reset" id="toonUploadBtn">그림 올리기</button>
+    <button type="button" class="ai-random" id="toonRandomBtn">랜덤 보기</button>
+    <button type="button" class="ai-send" id="toonSend">결과 전송</button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class="modal aimodal" id="toonViewer" role="dialog" aria-modal="true" aria-label="만화 그림 보기">
+ <div class="modal-inner">
+  <div class="toon-board">
+   <div class="toon-banner" id="toonViewTitle"></div>
+   <button type="button" class="close" id="closeToonViewer" aria-label="그림 보기 닫기">×</button>
+   <div class="toon-big">
+    <img id="toonViewImg" alt="">
+    <button type="button" class="toon-nav prev" id="toonPrev" aria-label="이전 그림">◀</button>
+    <button type="button" class="toon-nav next" id="toonNext" aria-label="다음 그림">▶</button>
+   </div>
+   <div class="ai-controls">
+    <button type="button" class="ai-reset" id="toonViewDelete">삭제</button>
+    <button type="button" class="ai-random" id="toonViewShare">공유</button>
+    <button type="button" class="ai-send" id="toonViewDownload">그림 저장</button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<script id="wonki-toon-photo-script">
+(()=>{
+ const $=id=>document.getElementById(id);
+ const modal=$('toonModal'),viewer=$('toonViewer');
+ if(!modal)return;
+ let items=[],viewIndex=-1,fileInput=null,addTile=null,loading=null,busy=false;
+ const PW_KEY='wonkiToonUploadPassword_v1';
+ const status=t=>{$('toonStatus').textContent=t||''};
+
+ // ── Drive 연결 주소: 150차부터 Neocities 작업장 폴더의 wonkiland-toon-config.js 안 WONKI_TOON_BRIDGE_URL ──
+ let bridgePromise=null;
+ function bridge(){
+  if(window.WONKI_TOON_BRIDGE_URL)return Promise.resolve(window.WONKI_TOON_BRIDGE_URL);
+  return bridgePromise||(bridgePromise=new Promise(res=>{const sc=document.createElement('script');sc.src='/%EC%9E%91%EC%97%85%EC%9E%A5/wonkiland-toon-config.js?toon='+Date.now();
+   sc.onload=sc.onerror=()=>{sc.remove();res(window.WONKI_TOON_BRIDGE_URL||'')};document.head.append(sc)}).then(u=>{if(!u)bridgePromise=null;return u}));
+ }
+ function validUrl(u){try{const x=new URL(u);return (x.origin==='https://script.google.com'&&/\/macros\/s\/[^/]+\/exec$/.test(x.pathname))||(location.hostname==='127.0.0.1'&&x.hostname==='127.0.0.1')}catch(e){return false}}
+ async function api(params,body){
+  const u=await bridge();
+  if(!u||!validUrl(u))throw new Error('만화 그림 Drive 연결 주소가 아직 설정되지 않았습니다. (작업장 폴더의 wonkiland-toon-config.js)');
+  const url=new URL(u);Object.entries(params||{}).forEach(([k,v])=>url.searchParams.set(k,v));
+  // 본문을 문자열로만 보내야(별도 헤더 없음) Apps Script가 다른 사이트 요청을 받아 줍니다
+  const r=await fetch(url.href,body?{method:'POST',body:JSON.stringify(body),redirect:'follow'}:{redirect:'follow'});
+  let j;try{j=await r.json()}catch(e){throw new Error('Drive 연결 응답을 읽지 못했습니다. 배포 설정(액세스: 모든 사용자)을 확인해 주세요.')}
+  if(!j.ok){const e=new Error(j.error||'Drive 요청에 실패했습니다.');e.code=j.code;throw e}
+  return j;
+ }
+
+ // ── 그림 표시: Drive 미리보기 주소 → 실패하면 연결을 통해 직접 받기 ──
+ const thumbUrl=(id,w)=>'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w'+w;
+ const direct=new Map();
+ function viaBridge(id){if(!direct.has(id))direct.set(id,api({action:'image',id}).then(j=>'data:'+j.mime+';base64,'+j.base64).catch(e=>{direct.delete(id);throw e}));return direct.get(id)}
+ function showImg(img,id,w){img.onerror=()=>{img.onerror=null;viaBridge(id).then(u=>{img.src=u}).catch(()=>{img.alt='그림을 불러오지 못했습니다'})};img.src=thumbUrl(id,w)}
+
+ // ── 올리기 ──
+ function shrink(file){return new Promise((res,rej)=>{
+  if(!file||!file.type.startsWith('image/')){rej(new Error('그림 파일만 올릴 수 있습니다.'));return}
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{URL.revokeObjectURL(url);const k=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));
+   if(k===1&&file.size<1.5e6&&/^image\/(jpeg|png|webp|gif)$/.test(file.type)){res(file);return}
+   const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);
+   const g=c.getContext('2d'),png=file.type==='image/png';if(!png){g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height)}
+   g.drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(new Error('그림을 처리하지 못했습니다.')),png?'image/png':'image/jpeg',.9)};
+  img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('이 그림 형식은 열 수 없습니다. JPG나 PNG로 올려 주세요.'))};
+  img.src=url})}
+ const toB64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=()=>rej(r.error);r.readAsDataURL(blob)});
+ function askPassword(again){
+  let pw=again?null:localStorage.getItem(PW_KEY);
+  if(!pw){pw=window.prompt(again?'비밀번호가 맞지 않습니다. 다시 입력해 주세요.':'그림 올리기·삭제 비밀번호를 입력해 주세요.');if(pw)localStorage.setItem(PW_KEY,pw)}
+  return pw;
+ }
+ async function withPassword(fn){
+  let pw=askPassword(false);if(!pw)return null;
+  for(let i=0;i<3;i++){
+   try{return await fn(pw)}catch(e){if(e.code!=='password')throw e;localStorage.removeItem(PW_KEY);pw=askPassword(true);if(!pw)return null}
+  }
+  return null;
+ }
+ async function addFiles(files){
+  files=[...(files||[])].filter(Boolean);if(!files.length||busy)return;
+  busy=true;let ok=0;
+  try{
+   const done=await withPassword(async pw=>{
+    for(let i=ok;i<files.length;i++){
+     const f=files[i];status('Drive에 올리는 중… ('+(i+1)+' / '+files.length+')');
+     let blob;try{blob=await shrink(f)}catch(e){alert((f.name?f.name+': ':'')+e.message);continue}
+     await api({},{action:'upload',password:pw,mime:blob.type||'image/jpeg',data:await toB64(blob)});ok=i+1;
+    }
+    return true;
+   });
+   if(!done&&!ok){status('올리기를 취소했습니다.');return}
+   status(ok?'그림을 Drive에 올렸습니다!':'');
+  }catch(e){status('');alert(e.message)}
+  finally{busy=false;await load(true)}
+ }
+
+ // ── 목록 ──
+ function render(){
+  const g=$('toonGallery');g.textContent='';
+  addTile=document.createElement('label');addTile.className='toon-tile toon-add';addTile.setAttribute('aria-label','변환된 애니메이션 그림 올리기');
+  fileInput=document.createElement('input');fileInput.type='file';fileInput.accept='image/*';fileInput.multiple=true;
+  fileInput.addEventListener('change',()=>{const f=[...fileInput.files];fileInput.value='';addFiles(f)});
+  const plus=document.createElement('span');plus.className='plus';plus.textContent='+';
+  const txt=document.createElement('span');txt.className='txt';txt.textContent='만화 그림 올리기';
+  addTile.append(fileInput,plus,txt);
+  addTile.addEventListener('dragover',e=>{e.preventDefault();addTile.classList.add('drag')});
+  addTile.addEventListener('dragleave',()=>addTile.classList.remove('drag'));
+  addTile.addEventListener('drop',e=>{e.preventDefault();addTile.classList.remove('drag');addFiles(e.dataTransfer.files)});
+  g.append(addTile);
+  items.forEach((it,n)=>{
+   const b=document.createElement('button');b.type='button';b.className='toon-tile c'+((n%6)+1);b.setAttribute('aria-label',(n+1)+'번 그림 보기');
+   const img=document.createElement('img');img.className='thumb';img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';showImg(img,it.id,400);
+   const lbl=document.createElement('span');lbl.className='lbl';const num=document.createElement('span');num.className='num';num.textContent=n+1;
+   const t=document.createElement('span');t.textContent=new Date(it.created).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'});
+   lbl.append(num,t);b.append(img,lbl);b.addEventListener('click',()=>openViewer(n));g.append(b)});
+ }
+ async function load(keepStatus){
+  if(loading)return loading;
+  if(!keepStatus)status('Drive에서 그림을 불러오는 중…');
+  loading=(async()=>{
+   try{items=(await api({action:'list'})).items||[];render();
+    if(!keepStatus)status(items.length?'':'+ 칸을 눌러 AI로 변환한 애니메이션 그림을 올려 보세요. (Google Drive에 저장됩니다)')}
+   catch(e){render();status(e.message)}
+   finally{loading=null;syncResult()}
+  })();
+  return loading;
+ }
+
+ // ── 크게 보기 ──
+ function openViewer(n){
+  if(!items.length)return;viewIndex=(n+items.length)%items.length;const it=items[viewIndex];
+  const img=$('toonViewImg');img.removeAttribute('src');img.referrerPolicy='no-referrer';showImg(img,it.id,1600);img.alt=(viewIndex+1)+'번 만화 그림';
+  $('toonViewTitle').textContent=(viewIndex+1)+'번 만화 그림';
+  $('toonPrev').hidden=$('toonNext').hidden=items.length<2;
+  viewer.classList.add('open');
+ }
+ function closeViewer(){viewer.classList.remove('open');viewIndex=-1}
+ $('toonPrev').addEventListener('click',()=>openViewer(viewIndex-1));
+ $('toonNext').addEventListener('click',()=>openViewer(viewIndex+1));
+ $('closeToonViewer').addEventListener('click',closeViewer);
+ viewer.addEventListener('click',e=>{if(e.target===viewer)closeViewer()});
+ async function blobOf(it){const u=await viaBridge(it.id);return (await fetch(u)).blob()}
+ const fileName=(it,n)=>'원기랜드_만화그림_'+(n+1)+(/png/.test(it.mime)?'.png':/webp/.test(it.mime)?'.webp':/gif/.test(it.mime)?'.gif':'.jpg');
+ $('toonViewDownload').addEventListener('click',async()=>{const n=viewIndex,it=items[n];if(!it)return;
+  try{const blob=await blobOf(it);const a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download=fileName(it,n);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+  catch(e){alert('그림을 받지 못했습니다. '+e.message)}});
+ $('toonViewShare').addEventListener('click',async()=>{const n=viewIndex,it=items[n];if(!it)return;
+  try{const blob=await blobOf(it);const file=new File([blob],fileName(it,n),{type:blob.type||it.mime});
+   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'원기랜드 만화 그림'})}catch(e){}}
+   else alert('이 기기에서는 그림 공유를 지원하지 않습니다. "그림 저장"으로 내려받아 보내 주세요.')}
+  catch(e){alert('그림을 받지 못했습니다. '+e.message)}});
+ $('toonViewDelete').addEventListener('click',async()=>{const n=viewIndex,it=items[n];if(!it||busy||!confirm((n+1)+'번 그림을 삭제할까요? (Drive 휴지통으로 이동)'))return;
+  busy=true;try{const done=await withPassword(pw=>api({},{action:'delete',password:pw,id:it.id}));if(done){closeViewer();await load(true);status('그림을 삭제했습니다.')}}
+  catch(e){alert(e.message)}finally{busy=false}});
+
+ // ── 아래 버튼 ──
+ $('toonUploadBtn').addEventListener('click',()=>fileInput&&fileInput.click());
+ $('toonRandomBtn').addEventListener('click',()=>{if(!items.length){status('먼저 그림을 올려 주세요.');return}openViewer(Math.floor(Math.random()*items.length))});
+ $('toonSend').addEventListener('click',async()=>{
+  const msg='원기랜드 선택 결과\n취미코스 - AI활용 콘텐츠제작\n1. 기존 사진 만화화'+(items.length?'\n올린 만화 그림 '+items.length+'개':'');
+  if(navigator.share){try{await navigator.share({title:'원기랜드 선택 결과',text:msg});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(msg);alert('결과를 복사했습니다. 카카오톡이나 문자에 붙여넣어 보내세요.')}catch(e){window.prompt('아래 결과를 복사해서 보내세요.',msg)}
+ });
+
+ // ── 열기·닫기와 기존 AI 메뉴 연결 ──
+ function closeToon(){modal.classList.remove('open');closeViewer()}
+ $('closeToonModal').addEventListener('click',closeToon);
+ modal.addEventListener('click',e=>{if(e.target===modal)closeToon()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(viewer.classList.contains('open'))closeViewer();else if(modal.classList.contains('open'))closeToon()}
+  else if(viewer.classList.contains('open')&&e.key==='ArrowLeft')openViewer(viewIndex-1);else if(viewer.classList.contains('open')&&e.key==='ArrowRight')openViewer(viewIndex+1)});
+ function syncResult(){try{const r=$('resultText');if(!r||!modal.classList.contains('open'))return;r.textContent='취미코스\n└ AI활용 콘텐츠제작\n  └ 1. 기존 사진 만화화'+(items.length?'\n  └ 올린 만화 그림 '+items.length+'개':'')}catch(e){}}
+ const ai1=$('ai1');
+ if(ai1)ai1.addEventListener('click',e=>{
+  // 이미 선택된 상태면 기존 토글(선택 해제)을 막고, 아니면 기존 동작으로 선택되게 둔다
+  if(ai1.classList.contains('selected'))e.stopImmediatePropagation();
+  modal.classList.add('open');render();load();
+ },true);
+ window.wonkiOpenToonMenu=()=>{modal.classList.add('open');render();load()};
+})();
+</script>

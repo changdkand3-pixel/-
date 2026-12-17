@@ -1038,6 +1038,9 @@ for _k131 in 'emh':
     _wd131[_k131]=[[p.split('=',1)[0].strip(),p.split('=',1)[1].strip()] for p in open(sys.argv[2].replace('assets/world_final.webp','scripts/english108/words_'+_k131+'.txt'),encoding='utf-8').read().replace('\n',';').split(';') if '=' in p]
 _sw130=open(sys.argv[2].replace('world_final.webp','subway-130.html'),encoding='utf-8').read().replace('__SUBWAY__',open(sys.argv[2].replace('world_final.webp','subway130.json'),encoding='utf-8').read()).replace('__WORDS__',_j.dumps(_wd131,ensure_ascii=False)).replace('__QBANK__',open(sys.argv[2].replace('world_final.webp','quiz133.json'),encoding='utf-8').read()).replace('__PAPER__','data:image/webp;base64,'+base64.b64encode(open(sys.argv[2].replace('world_final.webp','paper_132.webp'),'rb').read()).decode())  # 130차: 지하철 천하통일(지도 자료 scripts/subway130/build.py)
 final = final + '\n' + _sw130
+_tn150=open(sys.argv[2].replace('world_final.webp','toon-150.html'),encoding='utf-8').read()  # 150차: 취미코스 AI ① 기존 사진 만화화 → 만화 그림 올리기·보기 창(구글 드라이브 저장, 글꼴 Jua OFL 일부)
+_tn150=_tn150.replace('__JUA_WOFF2__',_b116.b64encode(open(sys.argv[2].replace('world_final.webp','jua-sub-150.woff2'),'rb').read()).decode())
+final = final + '\n' + _tn150
 final = final + '\n' + _vc129
 t = t.rstrip('\n') + '\n' + final + '\n'
 import re as _re129
